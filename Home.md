@@ -4,7 +4,7 @@
 
 # Exchange Clustering with EXPRESSCLUSTER X
 ## Disclaimer
-**This is a personal Wiki page.** The information in this page is "AS IS" with no warranties, and confers no rights. 
+**The information in this page is "AS IS" with no warranties, and confers no rights. **
 
 Anyway, enjoy Exchange clustering!
 
