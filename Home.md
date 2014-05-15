@@ -1,6 +1,12 @@
+**Sorry, under construction...**
+
+***
+
 # Exchange Clustering with EXPRESSCLUSTER X
 ## Disclaimer
-**This is a personal Wiki page.** Any information expressed here represent my opinion and not those of NEC.
+**This is a personal Wiki page.** The information in this page is "AS IS" with no warranties, and confers no rights. 
+
+Anyway, enjoy Exchange clustering!
 
 ## Prerequistes for Exchange Server 2013
 ## Prerequistes for EXPRESSCLUSTER X
