@@ -1,4 +1,4 @@
-# Create a Cluster with EXPRESSCLUSTER X
+# Exchange Clustering with EXPRESSCLUSTER X
 ## Prerequistes for Exchange Server 2013
 ## Prerequistes for EXPRESSCLUSTER X
 ## Install Exchange Server 2013
