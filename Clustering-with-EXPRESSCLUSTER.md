@@ -36,11 +36,13 @@ I hope you can create a 3 or more nodes cluster with any type of disk. If you ca
 1. Add a secondary node.
 1. Setup a failover group.
 1. Add following group resources.
-   1. Floating IP Address
-   1. Mirror Disk
-   1. Script
+   1. Floating IP address (fip)
+   1. Mirror disk (md)
+   1. Script (script)
 1. Add any monitor resource if you want to setup here.
 1. Apply the cluster configuration that you have created.
+1. Start a cluster.
+1. Wait for the initial full copy of the mirror disk to be completed.
 
 ## Create a Mailbox Database
 
