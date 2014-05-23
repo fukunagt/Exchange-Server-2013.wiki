@@ -7,10 +7,9 @@
 **The information in this page is "AS IS" with no warranties, and confers no rights.**
 Anyway, enjoy Exchange clustering!
 
-## Index
-
 ## Evaluation Environment
-* 
+` OS: WIndows Server 
+`
 
 1. aaaa
 1. aaa
