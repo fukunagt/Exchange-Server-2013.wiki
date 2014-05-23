@@ -9,7 +9,7 @@ I have created a 2 nodes cluster with two mirror disk as below.
 
 _FIXME: Cluster Diagram_
 
-I hope you can create a 3 or more nodes cluster with any type of disk. If you can create that kind of cluster, please let me know:-)
+I hope you can create a 3 or more nodes cluster with any type of disk. If you can create that kind of cluster, please let me know.
 
 ### Active Directory
 * Windows Server 2012 R2 Datacenter
@@ -31,7 +31,7 @@ I hope you can create a 3 or more nodes cluster with any type of disk. If you ca
 ## Install EXPRESSCLUSTER
 
 ## Create a Base Cluster
-1. Launch any Web browser (I like Chrome and Opera, anyway) and access http://<Primary node address>:29003.
+1. Launch any Web browser (I like Chrome and Opera, anyway) and access http://_Primary node address_:29003.
 1. Start to create a cluster.
 1. Add a secondary node.
 1. aaaa
