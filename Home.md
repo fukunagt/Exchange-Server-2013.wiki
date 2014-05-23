@@ -9,6 +9,9 @@ Anyway, enjoy Exchange clustering!
 
 ## Index
 
+## Evaluation Environment
+|a|a|
+
 ## Prerequistes for Exchange Server 2013
 ## Prerequistes for EXPRESSCLUSTER X
 ## Install Exchange Server 2013
