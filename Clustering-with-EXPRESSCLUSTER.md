@@ -28,4 +28,14 @@ _FIXME: Cluster Diagram_
 
 ## Install EXPRESSCLUSTER
 
-## Setup Scripts Files to a Cluster
+## Create a Base Cluster
+1. Launch any Web browser and access <>.
+1. Start to create a cluster.
+1. Add a secondary node.
+1. aaaa
+1. Add
+   1. aaaaa
+
+
+## Setup Scripts Files to Control Mailbox Database
+
