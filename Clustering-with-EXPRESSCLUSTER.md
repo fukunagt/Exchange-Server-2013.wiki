@@ -33,9 +33,16 @@ _FIXME: Cluster Diagram_
 1. Start to create a cluster.
 1. Add a secondary node.
 1. aaaa
-1. Add
-   1. aaaaa
+1. Add following group resources.
+   1. Floating IP Address
+   1. Mirror Disk
+   1. Script
 
+## Create a Mailbox Database
 
-## Setup Scripts Files to Control Mailbox Database
+## Setup Mailbox Users
+
+## Setup Scripts to Control a Mailbox Database
+1. Copy all scripts from hoghoge to your PC.
+1. 
 
