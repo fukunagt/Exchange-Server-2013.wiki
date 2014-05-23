@@ -31,14 +31,16 @@ I hope you can create a 3 or more nodes cluster with any type of disk. If you ca
 ## Install EXPRESSCLUSTER
 
 ## Create a Base Cluster
-1. Launch any Web browser (I like Chrome and Opera, anyway) and access http://_Primary node address_:29003.
+1. Launch any Web browser (I like Chrome and Opera, anyway) and access http://_primary-node-address_:29003.
 1. Start to create a cluster.
 1. Add a secondary node.
-1. aaaa
+1. Setup a failover group.
 1. Add following group resources.
    1. Floating IP Address
    1. Mirror Disk
    1. Script
+1. Add any monitor resource if you want to setup here.
+1. Apply the cluster configuration that you have created.
 
 ## Create a Mailbox Database
 
