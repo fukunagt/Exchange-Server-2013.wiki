@@ -5,9 +5,12 @@
 This page describes how to create a Exchange Server cluster with EXPRESSCLUSTER X.
 
 ## Evaluation Environment
-I have created a mirror disk cluster with 2 nodes.
+I have created a 2 nodes cluster with two mirror disk.
 
 _FIXME: Cluster Diagram_
+
+I hope you can create a 3 or more nodes cluster with any type of disk.
+
 
 ### Active Directory
 * Windows Server 2012 R2 Datacenter
