@@ -50,6 +50,6 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 ## Setup Mailbox Users
 
 ## Setup Scripts to Control a Mailbox Database
-1. Copy all scripts from hoghoge to your PC.
+1. Copy all scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
 1. 
 
