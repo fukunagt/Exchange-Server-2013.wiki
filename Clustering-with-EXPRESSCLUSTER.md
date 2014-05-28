@@ -52,6 +52,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Type following command to create a mailbox database.
 `Ex.
  New-Database -Name DB01 -Server node1 `
+1. aaaaa
 
 ## Setup Mailbox Users
 
