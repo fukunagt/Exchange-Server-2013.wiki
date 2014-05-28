@@ -27,7 +27,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. aaaa
 1. aaaa
 1. aaaa
-1. Disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes.
+1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
 ## Install EXPRESSCLUSTER
 
