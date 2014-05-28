@@ -46,6 +46,12 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Wait for the initial full copy of the mirror disk to be completed.
 
 ## Create a Mailbox Database
+1. Log on a node on which a mirror disk resource is running.
+1. Create a directory on a mirror disk partition (ex. X:\Mailbox\DB01).
+1. Launch **Exchange Management Shell**.
+1. Type following command to create a mailbox database.
+`Ex.
+ New-Database -Name DB01 -Server node1 `
 
 ## Setup Mailbox Users
 
