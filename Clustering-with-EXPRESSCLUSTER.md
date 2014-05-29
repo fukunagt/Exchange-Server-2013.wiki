@@ -24,12 +24,13 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 ## Prerequisites for EXPRESSCLUSTER X
 
 ## Install Exchange Server
-1. aaaa
-1. aaaa
-1. aaaa
+1. Install all Exchange Server roles on a primary cluster node.
+1. Install all Exchange Server roles on a secondary cluster node.  
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
 ## Install EXPRESSCLUSTER
+1. Install EXPRESSCLUSTER on both the primary and secondary node following "Installation and Configuration Guide.
+1. Restart both nodes.
 
 ## Create a Base Cluster
 1. Launch any web browser (I like Chrome and Opera, anyway) and access http://_primary-node-address_:29003.
@@ -62,3 +63,4 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Copy all scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
 1. 
 
+** 
