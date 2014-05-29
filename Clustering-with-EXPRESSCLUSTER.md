@@ -49,7 +49,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Log on a node on which a mirror disk resource is running.
 1. Create a directory on a mirror disk partition (ex. X:\Mailbox\DB01).
 1. Launch **Exchange Management Shell**.
-1. Use **New-MailboxDatabase** cmdlet to create a mailbox database (`Ex. New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\DB01.edb -LogFolderPath X:\Mailbox\DB01`) .
+1. Use **New-MailboxDatabase** cmdlet to create a mailbox database on a mirror disk partition (`Ex. New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\DB01.edb -LogFolderPath X:\Mailbox\DB01`) .
 
 ## Setup Mailbox Users
 1. Launch any web browser and access to Exchange Control Panel (ECP, http://_primary-node-address_/ecp).
