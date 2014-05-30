@@ -28,8 +28,17 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Install all Exchange Server roles on a secondary cluster node.  
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
+## Add Cluster Nodes to Organization Management Group
+1. Log on Active Directory server.
+1. Click **Administrative Tools** on Start screen.
+1. Click **Active Directory Users and Computers**.
+1. On left pane, click **Microsoft Exchange Security Group**.
+1. On right pane, right click "Organization Management" and select **Properties**.
+1. Click **Member** tab and add the cluster nodes.
+
 ## Install EXPRESSCLUSTER
-1. Install EXPRESSCLUSTER on both the primary and secondary node following "Installation and Configuration Guide.
+1. Install EXPRESSCLUSTER on both the primary and secondary node following **Installation and Configuration Guide**.
+1. Register the licenses.
 1. Restart both nodes.
 
 ## Create a Base Cluster
@@ -50,7 +59,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Log on a node on which a mirror disk resource is running.
 1. Create a directory on a mirror disk partition (ex. X:\Mailbox\DB01).
 1. Launch **Exchange Management Shell**.
-1. Use **New-MailboxDatabase** cmdlet to create a mailbox database on a mirror disk partition (`Ex. New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\DB01.edb -LogFolderPath X:\Mailbox\DB01`) .
+1. Use **New-MailboxDatabase** cmdlet (Ex. `New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\DB01.edb -LogFolderPath X:\Mailbox\DB01`) to create a mailbox database on a mirror disk partition.
 
 ## Setup Mailbox Users
 1. Launch any web browser and access to Exchange Control Panel (ECP, http://_primary-node-address_/ecp).
