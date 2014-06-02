@@ -66,11 +66,16 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Log on ECP with Administrator account.
 1. On left pane, click **recipients**.
 1. On right pane, click **mailboxes**
-
-
+1. Click Plus icon [+] and select **User mailbox**.
+1. Fill some parameters and click **More options** in the bottom of the window.
+1. Click **Browse** and select the mailbox database that you created.
 
 ## Setup Scripts to Control a Mailbox Database
 1. Copy all scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
-1. 
+1. On Config Mode of WebManager, open script resource property.
+1. Replace start.bat/stop.bat with the new start.bat/stop.bat that you get from GitHub.
+1. Add the other .bat and .ps1 files.
+1. Selct config.bat and click **Edit**.
+1. Modify parameters.
 
-** 
+
