@@ -62,7 +62,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Use **New-MailboxDatabase** cmdlet (Ex. `New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\DB01.edb -LogFolderPath X:\Mailbox\DB01`) to create a mailbox database on a mirror disk partition.
 
 ## Setup Mailbox Users
-1. Launch any web browser and access to Exchange Control Panel (ECP, http://_primary-node-address_/ecp).
+1. Launch any web browser and access to Exchange Control Panel (ECP, https://_primary-node-address_/ecp).
 1. Log on ECP with Administrator account.
 1. On left pane, click **recipients**.
 1. On right pane, click **mailboxes**
