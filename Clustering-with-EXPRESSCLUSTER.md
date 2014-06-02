@@ -77,5 +77,5 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Add the other .bat and .ps1 files.
 1. Selct config.bat and click **Edit**.
 1. Modify parameters.
-
+1. Apply the configuration file.
 
