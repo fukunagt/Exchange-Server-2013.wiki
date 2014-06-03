@@ -29,7 +29,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
 ## Add Cluster Nodes to Security Groups
-1. You need to add cluster nodes to **Microsoft Exchange Security Group** and **Schema Admin** to execute the PowerShell scripts.
+1. You need to add cluster nodes to **Microsoft Exchange Security Group** and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
 1. Log on Active Directory server.
 1. Click **Administrative Tools** on Start screen.
 1. Click **Active Directory Users and Computers**.
