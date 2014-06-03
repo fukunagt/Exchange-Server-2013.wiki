@@ -28,13 +28,14 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Install all Exchange Server roles on a secondary cluster node.  
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
-## Add Cluster Nodes to Organization Management Group
+## Add Cluster Nodes to Security Groups
 1. Log on Active Directory server.
 1. Click **Administrative Tools** on Start screen.
 1. Click **Active Directory Users and Computers**.
 1. On left pane, click **Microsoft Exchange Security Group**.
 1. On right pane, right click "Organization Management" and select **Properties**.
 1. Click **Member** tab and add the cluster nodes.
+1. 
 
 ## Install EXPRESSCLUSTER
 1. Install EXPRESSCLUSTER on both the primary and secondary node following **Installation and Configuration Guide**.
