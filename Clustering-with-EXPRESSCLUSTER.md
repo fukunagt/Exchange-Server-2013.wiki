@@ -29,10 +29,11 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
 ## Add Cluster Nodes to Security Groups
+1. You need to add cluster nodes to **Microsoft Exchange Security Group** and **Schema Admin** to execute the PowerShell scripts.
 1. Log on Active Directory server.
 1. Click **Administrative Tools** on Start screen.
 1. Click **Active Directory Users and Computers**.
-1. On left pane, click **Microsoft Exchange Security Group**.
+1. On left pane, click .
 1. On right pane, right click "Organization Management" and select **Properties**.
 1. Click **Member** tab and add the cluster nodes.
 1. 
@@ -77,7 +78,8 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. On Config Mode of WebManager, open script resource property.
 1. Replace start.bat/stop.bat with the new start.bat/stop.bat that you get from GitHub.
 1. Add the other .bat and .ps1 files.
+1. Check if the following scripts is registered to a script resource.
+  * 
 1. Selct config.bat and click **Edit**.
 1. Modify parameters.
 1. Apply the configuration file.
-
