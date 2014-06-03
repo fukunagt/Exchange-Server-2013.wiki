@@ -93,6 +93,6 @@ _FIXME_
  * config.bat
  * DismountMailboxDatabase.ps1
  * MountMailboxDatabase.ps1
-1. Selct config.bat and click **Edit**.
+1. Selct **config.bat** and click **Edit**.
 1. Modify parameters.
 1. Apply the configuration file.
