@@ -79,7 +79,12 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 1. Replace start.bat/stop.bat with the new start.bat/stop.bat that you get from GitHub.
 1. Add the other .bat and .ps1 files.
 1. Check if the following scripts is registered to a script resource.
-  * 
+ * start.bat
+ * stop.bat
+ * ChangeADparameters.ps1
+ * config.bat
+ * DismountMailboxDatabase.ps1
+ * MountMailboxDatabase.ps1
 1. Selct config.bat and click **Edit**.
 1. Modify parameters.
 1. Apply the configuration file.
