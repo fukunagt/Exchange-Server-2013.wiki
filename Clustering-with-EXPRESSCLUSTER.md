@@ -33,7 +33,9 @@ _FIXME_
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
 ## Add Cluster Nodes to Security Groups
-1. You need to add cluster nodes to **Organization Management** of Microsoft Exchange Security Group and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
+You need to add cluster nodes to **Organization Management** of Microsoft Exchange Security Group and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
+
+### Organization Management (Microsoft Exchange Security Group)
 1. Log on Active Directory server.
 1. Click **Administrative Tools** on Start screen.
 1. Click **Active Directory Users and Computers**.
@@ -42,6 +44,11 @@ _FIXME_
  1. Click **Member** tab and click **Add**.
  1. Click **Object Types** adn check **Computers**.
  1. Enter your cluster nodes name and click **OK**.
+
+### Schema Admin
+1. Log on Active Directory server.
+1. Click **Administrative Tools** on Start screen.
+1. Click **Active Directory Users and Computers**.
 1. On left pane, click **Users**.
  1. On right pane, right click **Schema Admin** and select **Properties**.
  1. Add cluster nodes as described above.
