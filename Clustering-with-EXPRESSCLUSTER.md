@@ -20,8 +20,12 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 * EXPRESSCLUSTER X 3.2
 
 ## Prerequisites for Exchange Server 2013
+_FIXME_
+
+Anyway, you need a looooot of memory. In my lab, I need 6 GB at least.
 
 ## Prerequisites for EXPRESSCLUSTER X
+_FIXME_
 
 ## Install Exchange Server
 1. Install all Exchange Server roles on a primary cluster node.
