@@ -39,7 +39,8 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
  1. Click **Object Types** adn check **Computers**.
  1. Enter your cluster nodes name and click **OK**.
 1. On left pane, click **Users**.
- 1. On right pane, right click **Schema Admin** and add cluster nodes as described above.
+ 1. On right pane, right click **Schema Admin** and select **Properties**.
+ 1. Add cluster nodes as described above.
 
 ## Install EXPRESSCLUSTER
 1. Install EXPRESSCLUSTER on both the primary and secondary node following **Installation and Configuration Guide**.
