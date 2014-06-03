@@ -64,6 +64,7 @@ _FIXME_
 1. Apply the cluster configuration that you have created.
 1. Start a cluster.
 1. Wait for the initial full copy of the mirror disk to be completed.
+1. Stop script resource **only***.
 
 ## Create a Mailbox Database
 1. Log on a node on which a mirror disk resource is running.
