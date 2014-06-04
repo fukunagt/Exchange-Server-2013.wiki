@@ -2,7 +2,7 @@
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page!
 
 ## About This Page
-This page describes **how to create a Exchange Server cluster with EXPRESSCLUSTER X**.
+This page describes **how to create a Exchange Server 2013 cluster with EXPRESSCLUSTER X**.
 
 ## Evaluation Environment
 I have created a 2 nodes act-act cluster as below.
