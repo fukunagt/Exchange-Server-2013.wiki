@@ -32,6 +32,12 @@ _FIXME_
 1. Install all Exchange Server roles on a secondary cluster node.  
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
+## Check Execution Policy for PowerShell
+1. Log on all cluster nodes.
+1. Launch PowerShell prompt.
+1. Check the current execution policy using `Get-ExecutionPolicy`. 
+1. Set **Unrestricted/RemoteSigned** using `Set-ExecutionPolicy`.
+
 ## Add Cluster Nodes to Security Groups
 You need to add cluster nodes to **Organization Management** of Microsoft Exchange Security Group and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
 
