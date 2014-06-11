@@ -100,6 +100,8 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
 ## Setup Scripts to Control a Mailbox Database
 1. Copy all scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
 1. On Config Mode of WebManager, open script resource property.
+1. Click **Recovery Operation** and set **Retry Count**.
+1. Click **Details** tab.
 1. Replace start.bat/stop.bat with the new start.bat/stop.bat that you get from GitHub.
 1. Add the other .bat and .ps1 files.
 1. Check if the following scripts is registered to a script resource.
@@ -111,4 +113,5 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
  * MountMailboxDatabase.ps1
 1. Selct **config.bat** and click **Edit**.
 1. Modify parameters.
+1. Click **Tuning** button and enter **0** for **Normal Return Value**.
 1. Apply the configuration file.
