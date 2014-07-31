@@ -42,10 +42,11 @@ For more information, please visit [NEC website](http://www.nec.com/en/global/pr
 1. Launch PowerShell prompt.
 1. Check the current execution policy using **Get-ExecutionPolicy**. 
 1. Set **Unrestricted/RemoteSigned** using **Set-ExecutionPolicy**.
-
-    PS C:\> Get-ExecutionPolicy
-    Unrestricted
-    PS C:\> Set-ExecutionPolicy RemoteSigned
+```PowerShell
+PS > Get-ExecutionPolicy
+Unrestricted
+PS > Set-ExecutionPolicy RemoteSigned
+```
 
 ## Add Cluster Nodes to Security Groups
 You need to add cluster nodes to **Organization Management** of Microsoft Exchange Security Group and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
