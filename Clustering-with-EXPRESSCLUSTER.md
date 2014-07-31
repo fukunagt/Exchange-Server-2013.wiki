@@ -1,11 +1,6 @@
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page!
 
-`
-Write-Output hogehoge
-Write-Output hogehoge
-`
-
 ## About This Page
 This page describes **how to create a Exchange Server 2013 cluster with EXPRESSCLUSTER X**.
 
@@ -45,8 +40,12 @@ For more information, please visit [NEC website](http://www.nec.com/en/global/pr
 ## Check Execution Policy for PowerShell
 1. Log on all cluster nodes.
 1. Launch PowerShell prompt.
-1. Check the current execution policy using `Get-ExecutionPolicy`. 
-1. Set **Unrestricted/RemoteSigned** using `Set-ExecutionPolicy`.
+1. Check the current execution policy using **Get-ExecutionPolicy**. 
+1. Set **Unrestricted/RemoteSigned** using **Set-ExecutionPolicy**.
+
+    PS C:\> Get-ExecutionPolicy
+    Unrestricted
+    PS C:\> Set-ExecutionPolicy RemoteSigned
 
 ## Add Cluster Nodes to Security Groups
 You need to add cluster nodes to **Organization Management** of Microsoft Exchange Security Group and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
