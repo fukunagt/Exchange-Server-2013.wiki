@@ -1,5 +1,5 @@
 ## Disclaimer
-**The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page! :beers: 
+**The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page! :thumbsup: 
 
 ## About This Page
 This page describes **how to create a Exchange Server 2013 cluster with EXPRESSCLUSTER X**.
@@ -23,7 +23,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 ## Prerequisites for Exchange Server 2013
 _FIXME_
 
-Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy...
+Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... :stuck_out_tongue: 
 
 ## Prerequisites for EXPRESSCLUSTER X
 1. Partitions for data mirroring
