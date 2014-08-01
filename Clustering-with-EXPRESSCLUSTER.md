@@ -46,6 +46,12 @@ For more information, please visit [NEC website](http://www.nec.com/en/global/pr
 PS > Get-ExecutionPolicy
 Unrestricted
 PS > Set-ExecutionPolicy RemoteSigned
+
+Execution Policy Change
+The execution policy helps protect you from scripts that you do not trust. Changing the execution policy might expose
+you to the security risks described in the about_Execution_Policies help topic at
+http://go.microsoft.com/fwlink/?LinkID=135170. Do you want to change the execution policy?
+[Y] Yes  [N] No  [S] Suspend  [?] Help (default is "Y"):y
 ```
 
 ## Add Cluster Nodes to Security Groups
