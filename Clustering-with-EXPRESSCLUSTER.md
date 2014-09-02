@@ -150,9 +150,9 @@ PS > New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\D
 1. Click **Tuning** button and enter **0** for **Normal Return Value**.
 1. Apply the configuration file.
 ```bat
+SetEnvironment.bat
 set ExchangeBin=C:\Program Files\Microsoft\Exchange Server\V15\bin
 set OrganizationName=First Organization
 set AdministrativeGroupName=Exchange Administrative Group (FYDIBOHF23SPDLT)
 set MailboxDatabaseName=DB01
 ```
-
