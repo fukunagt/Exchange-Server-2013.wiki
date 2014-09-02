@@ -33,8 +33,8 @@ Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run
 For more information, please visit [NEC website](http://www.nec.com/en/global/prod/expresscluster/en/support/manuals.html?) and refer to **Getting Started Guide** and **Installation and Configuration Guide**.
 
 ## Install Exchange Server
-1. Install all Exchange Server roles on a primary cluster node.
-1. Install all Exchange Server roles on a secondary cluster node.  
+1. Install Mailbox and Client Access Server roles on a primary cluster node.
+1. Install Mailbox and Client Access Server roles on a secondary cluster node.  
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
 ## Check Execution Policy for PowerShell
