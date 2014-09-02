@@ -73,7 +73,7 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
  1. Click **Object Types** adn check **Computers**.
  1. Enter your cluster nodes name and click **OK**.
 
-## Copy RemoteExchange.ps1 and modify it
+## Copy RemoteExchange.ps1 and Modify It
 1. Move to Exchange install folder (ex. C:\\Program Files\Microsoft\Exchange Server\V15\Bin) .
 1. Copy RemoteExchange.ps1 and rename it to **RemoteExchange-ECX.ps1**.
 1. Add **.\ControlMailboxDatabase.ps1** to RemoteExchange-ECX.ps1. And I recommend you to comment out **get-exbanner** and **get-tip**.
