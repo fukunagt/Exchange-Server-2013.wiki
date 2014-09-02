@@ -141,10 +141,10 @@ PS > New-MailboxDatabase -Name DB01 -Server node1 -EdbFilePath X:\Mailbox\DB01\D
 1. Check if the following scripts is registered to a script resource.
  * start.bat
  * stop.bat
- * ChangeADparameters.ps1
- * config.bat
- * DismountMailboxDatabase.ps1
- * MountMailboxDatabase.ps1
+ * SetEnvironment.bat
+ * ChangeADParameters.ps1
+ * CheckExchangeServices.ps1
+ * ControlMailboxDatabase.ps1
 1. Selct **config.bat** and click **Edit**.
 1. Modify parameters.
 1. Click **Tuning** button and enter **0** for **Normal Return Value**.
