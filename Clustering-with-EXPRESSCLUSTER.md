@@ -76,6 +76,8 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
 ## Copy RemoteExchange.ps1 and modify it
 1. Move to Exchange install folder (ex. C:\\Program Files\Microsoft\Exchange Server\V15\Bin) .
 1. Copy RemoteExchange.ps1 and rename it to ***RemoteExchange-ECX.ps1***.
+1. Add ***.\ControlMailboxDatabase.ps1*** to RemoteExchange-ECX.ps1. And I recommend you to comment out ***get-exbanner*** and ***get-tip***.
+1. Please do the same steps on the other cluster node.
 ```PowerShell
 ## now actually call the functions 
 
@@ -89,7 +91,6 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
 
 .\ControlMailboxDatabase.ps1
 ```
-1. Please do the same steps on the other cluster node.
 
 ## Install EXPRESSCLUSTER
 1. Install EXPRESSCLUSTER on both the primary and secondary node following **Installation and Configuration Guide**.
