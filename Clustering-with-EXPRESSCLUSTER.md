@@ -21,7 +21,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 
 
 ## Prerequisites for Exchange Server 2013
-_FIXME_
+Please visit the [TechNet](http://technet.microsoft.com/en-us/library/bb691354(v=exchg.150).aspx).
 
 Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... :stuck_out_tongue: 
 
