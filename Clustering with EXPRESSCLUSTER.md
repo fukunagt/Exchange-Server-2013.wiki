@@ -153,7 +153,7 @@ PS > Dismount-Database -Identity DB01
 
 ## Appendix
 ### How to Debug the Scripts
-The standard output of the scripts should be saved EXPRESSCLUSTER log file (<EXPRESSCLUSTER install path>\log\scrpl*.log).
+The standard output of the scripts should be saved EXPRESSCLUSTER log file (ex. C:\Program Files\EXPRESSCLUSTER\log\scrpl*.log).
 
 ### The Purposes of the Scripts
 #### start.bat
