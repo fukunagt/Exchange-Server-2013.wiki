@@ -150,6 +150,20 @@ PS > Dismount-Database -Identity DB01
 1. Modify parameters.
 1. Click **Tuning** button and enter **0** for **Normal Return Value**.
 1. Apply the configuration file.
+
+## Appendix
+### How to Debug the Scripts
+The standard output of the scripts should be saved EXPRESSCLUSTER log file (<EXPRESSCLUSTER install path>\log\scrpl*.log).
+
+### The Purposes of the Scripts
+#### start.bat
+When you initiate to start a script resource, this file should be called.
+
+#### stop.bat
+When you initiate to stop script resource, this file will be called.
+
+#### SetEnvironment.bat
+It contains the parameters you should modify to match your environment.
 ```bat
 SetEnvironment.bat
 set ExchangeBin=C:\Program Files\Microsoft\Exchange Server\V15\bin
@@ -157,13 +171,41 @@ set OrganizationName=First Organization
 set AdministrativeGroupName=Exchange Administrative Group (FYDIBOHF23SPDLT)
 set MailboxDatabaseName=DB01
 ```
-## Appendix
-### How to Debug the Scripts
-The standard output of the scripts should be saved EXPRESSCLUSTER log file (<EXPRESSCLUSTER install path>\log\scrpl*.log).
 
-### The Purposes of the Scripts
-* start.bat
-aaaaa
+#### ChangeADParameters.ps1
+It will be called by start.bat to change attributes of ADSI objects and containers as below.
 
-* stop.bat
-aaaaaaaa
+*: This attribute will be primary/secondary server name.
+
+     <Your Domain>
+      |
+      +-- Configuration
+           |
+           +-- Services
+                |
+                +-- Microsoft Exchange
+                     |
+                     +-- <Your Organization>
+                          |
+                          +-- Administrative Groups
+                               |
+                               +-- <Your Administrative Group>
+                                    |
+                                    +-- Databases
+                                         |
+                                         +-- <Your Mailbox Database>
+                                              | * msExchMasterServerOrAvailabilityGroup
+                                              | * msExchOwningServer
+                                              | * legacyExchangeDN
+                                              |
+                                              +-- msExchMDBCopy (in right pane)
+                                                   * cn
+                                                   * distinguishedName
+                                                   * msExchHostServerLink
+                                                   * name
+
+#### CheckExchangeServices.ps1
+It will check if all Exchange Services needed for this solution are running.
+
+#### ControlMailboxDatabase.ps1
+It will be called by start.bat/stop.bat via RemoteExchange-ECX.ps1 to mount/dismount a mailbox database.
