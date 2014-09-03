@@ -151,6 +151,15 @@ PS > Dismount-Database -Identity DB01
 1. Click **Tuning** button and enter **0** for **Normal Return Value**.
 1. Apply the configuration file.
 
+## Mail Send/Receive Test
+Please use Outlook or OWA (Outlook Web App) for mail send/receive test.
+
+### Outlook 2013
+
+### OWA (Outlook Web App) 
+1. Launch a web browser.
+1. Access to **https://(floating IP address)/owa**.
+
 ## Appendix
 ### How to Debug the Scripts
 The standard output of the scripts should be saved EXPRESSCLUSTER log file (ex. C:\Program Files\EXPRESSCLUSTER\log\scrpl*.log).
