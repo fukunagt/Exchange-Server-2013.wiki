@@ -1,0 +1,12 @@
+## Exchange Server Pro
+http://exchangeserverpro.com
+
+## TechNet
+### The Exchange Team Blog
+http://blogs.technet.com/b/exchange/
+
+### Exchange Server 2013 and Cumulative Updates (CU’s) Build Numbers (en-US)
+http://social.technet.microsoft.com/wiki/contents/articles/15776.exchange-server-2013-and-cumulative-updates-cus-build-numbers-en-us.aspx
+
+### Wiki: Exchange Server Portal
+http://social.technet.microsoft.com/wiki/contents/articles/1629.wiki-exchange-server-portal.aspx
