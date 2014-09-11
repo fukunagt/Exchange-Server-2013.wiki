@@ -45,8 +45,6 @@ For more information, please visit [NEC website](http://www.nec.com/en/global/pr
 ```PowerShell
 PS > Get-ExecutionPolicy
 Unrestricted
-```
-```PowerShell
 PS > Set-ExecutionPolicy RemoteSigned
 ```
 
