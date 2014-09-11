@@ -16,7 +16,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 
 ### Cluster Nodes
 * Windows Server 2012 R2 Datacenter
-* Exchange Server 2013 Enterprise SP1
+* Exchange Server 2013 Enterprise CU6
 * EXPRESSCLUSTER X 3.2
 
 
