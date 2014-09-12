@@ -1,5 +1,5 @@
 ## Index
-* [Disclaimer](#Disclaimer)
+* [Disclaimer](#disclaimer)
 
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page! :thumbsup: 
