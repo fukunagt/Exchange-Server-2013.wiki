@@ -1,3 +1,6 @@
+## Index
+* [Disclaimer](#Disclaimer)
+
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page! :thumbsup: 
 
@@ -61,7 +64,7 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
  1. Click **Object Types** adn check **Computers**.
  1. Enter your cluster nodes name and click **OK**.
 
-### Schema Admin
+### Schema Admins
 1. Log on Active Directory server.
 1. Click **Administrative Tools** on Start screen.
 1. Click **Active Directory Users and Computers**.
