@@ -41,7 +41,7 @@ For more information, please visit [NEC website](http://www.nec.com/en/global/pr
 1. Install Mailbox and Client Access Server roles on a secondary cluster node.  
 1. Stop and disable **Microsoft Exchange Search Host Controller (HostControllerService)** on both nodes using Service Control Manager (services.msc).
 
-## Check Execution Policy for PowerShell
+## Check and Change Execution Policy for PowerShell
 1. Log on all cluster nodes.
 1. Launch PowerShell prompt.
 1. Check the current execution policy using **Get-ExecutionPolicy**. 
@@ -51,7 +51,7 @@ PS > Get-ExecutionPolicy
 Unrestricted
 PS > Set-ExecutionPolicy RemoteSigned
 ```
-
+<!-- Comment out
 ## Add Cluster Nodes to Security Groups
 You need to add cluster nodes to **Organization Management** of Microsoft Exchange Security Group and **Schema Admin** to execute the [PowerShell scripts](https://github.com/fukunagt/Exchange-Server-2013/wiki/Clustering-with-EXPRESSCLUSTER#setup-scripts-to-control-a-mailbox-database).
 
@@ -74,6 +74,7 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
  1. Click **Member** tab and click **Add**.
  1. Click **Object Types** adn check **Computers**.
  1. Enter your cluster nodes name and click **OK**.
+-->
 
 ## Copy RemoteExchange.ps1 and Modify It
 1. Move to Exchange install folder (ex. C:\\Program Files\Microsoft\Exchange Server\V15\Bin) .
@@ -105,14 +106,13 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
 1. Add a secondary node.
 1. Setup a failover group.
 1. Add following group resources.
-   1. Floating IP address (fip)
-   1. Mirror disk (md)
-   1. Script (script)
+   1. Floating IP Address (fip)
+   1. Mirror Disk (md)
+   1. Virtual Computer Name (vcom)
 1. Add any monitor resource if you want to setup.
 1. Apply the cluster configuration that you have created.
 1. Start a cluster.
 1. Wait for the initial full copy of the mirror disk to be completed.
-1. Stop script resource **only**.
 
 ## Create a Mailbox Database
 1. Log on a node on which a mirror disk resource is running.
@@ -135,22 +135,46 @@ PS > Dismount-Database -Identity DB01
 1. Click **Browse** and select the mailbox database that you created.
 
 ## Setup Scripts to Control a Mailbox Database
-1. Copy all scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
-1. On Config Mode of WebManager, open script resource property.
-1. Click **Recovery Operation** and set **Retry Count**.
-1. Click **Details** tab.
-1. Replace start.bat/stop.bat with the new start.bat/stop.bat that you get from GitHub.
-1. Add the other .bat and .ps1 files.
-1. Check if the following scripts is registered to a script resource.
- * start.bat
- * stop.bat
- * SetEnvironment.bat
- * ChangeADParameters.ps1
- * CheckExchangeServices.ps1
- * ControlMailboxDatabase.ps1
-1. Selct **SetEnvironment.bat** and click **Edit**.
-1. Modify parameters.
-1. Click **Tuning** button and enter **0** for **Normal Return Value**.
+1. Copy following scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
+   * CheckExchangeServices01.bat
+   * CheckExchangeServices02.bat
+   * ControlActiveDirectory01.bat
+   * ControlActiveDirectory02.bat
+   * ControlMailboxDatabase01.bat
+   * ControlMailboxDatabase02.bat
+   * CheckExchangeServices.ps1
+   * ControlActiveDirectory.ps1
+   * ControlMailboxDatabase.ps1
+1. Check and change parameters to match your cluster environment in **SetEnvironment.bat**.
+1. Copy the all scripts to EXPRESSCLUSTER bin path (ex. C:\Program Files\EXPRESSCLUSTER\bin) on all cluster nodes.
+1. Stop the failover group on WebManager.
+1. Change to **Config Mode**.
+1. Add 1st application resource (ex. appli-check-service).
+   1. Right click a failover group and click **Add Resource**.
+   1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
+   1. Check out the box of **Follow the default dependency** and click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
+      * Start Path: CheckExchangeServices01.bat 
+      * Stop Path:  (NULL)
+1. (FIXME) Change dependency of fip and vcom.
+1. Add 2nd application resource (ex. appli-control-AD).
+   1. Right click a failover group and click **Add Resouce**.
+   1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
+   1. Check out the box of **Follow the default dependency** and XXXXX. Then, click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
+      * Start Path: ControlActiveDirectory01.bat <Your Mailbox Database ID (ex. DB01)>
+      * Stop Path:  (NULL)
+1. (FIXME) Change dependency of md.
+1. Add 3rd application resource (ex. appli-control-DB). 
+   1. Right click a failover group and click **Add Resouce**.
+   1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
+   1. Check out the box of **Follow the default dependency** and XXXXX. Then, click **Next**.
+   1. Check **Retry Count** or **Failover Threshold** and click **Next**.
+   1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
+      * Start Path: ControlMailboxDatabase01.bat DB01 Mount
+      * Stop Path:  ControlMailboxDatabase01.bat DB01 Dismount
 1. Apply the configuration file.
 
 ## Mail Send/Receive Test
