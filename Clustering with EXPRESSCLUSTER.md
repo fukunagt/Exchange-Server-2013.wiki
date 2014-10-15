@@ -197,40 +197,31 @@ PS > Dismount-Database -Identity DB01
 |5    |3rd application resource      |appli-control-DB   |
 
 ## Mail Send/Receive Test
-Please use Outlook or OWA (Outlook Web App) for mail send/receive test.
+Please use Outlook or OWA (Outlook Web App) for mail send/receive test. And please check you can send/receive emails after failover/failback.
 
 ### Outlook 2013
-1. Install Outlook 2013 on your PC in the same domain.
-1. 
+1. Log on your PC with administrators account.
+1. Install Outlook 2013.
+1. Log on your PC with some user account has a mailbox.
+1. Startup Outlook 2013 and set up an account. I recommend **Auto Account Setup**.
 
 ### OWA (Outlook Web App) 
-1. Launch a web browser.
-1. Access to **https://(floating IP address)/owa**.
+1. Startup a web browser.
+1. Access to **https://(floating IP address or virtual computer name)/owa**.
 
 ## Appendix
 ### How to Debug the Scripts
-The standard output of the scripts should be saved EXPRESSCLUSTER log file (ex. C:\Program Files\EXPRESSCLUSTER\log\scrpl*.log).
+The standard output of the scripts will be saved EXPRESSCLUSTER log file (ex. C:\Program Files\EXPRESSCLUSTER\log\scrpl*.log).
 
-### The Purposes of the Scripts
-#### start.bat
-When you initiate to start a script resource, this file should be called.
+### The Purpose of the Scripts
+#### CheckExchangeServices01.bat
+#### CheckExchangeServices02.bat
+#### CheckExchangeServices.ps1
 
-#### stop.bat
-When you initiate to stop script resource, this file will be called.
-
-#### SetEnvironment.bat
-It contains the parameters you should modify to match your environment.
-```bat
-SetEnvironment.bat
-set ExchangeBin=C:\Program Files\Microsoft\Exchange Server\V15\bin
-set OrganizationName=First Organization
-set AdministrativeGroupName=Exchange Administrative Group (FYDIBOHF23SPDLT)
-set MailboxDatabaseName=DB01
+#### ControlActiveDirectory01.bat
+#### ControlActiveDirectory02.bat
+#### ControlActiveDirectory.ps1
 ```
-
-#### ChangeADParameters.ps1
-It will be called by start.bat to change attributes of ADSI objects and containers as below.
-
 *: This attribute will be primary/secondary server name.
 
      <Your Domain>
@@ -259,9 +250,10 @@ It will be called by start.bat to change attributes of ADSI objects and containe
                                                    * distinguishedName
                                                    * msExchHostServerLink
                                                    * name
+```
 
-#### CheckExchangeServices.ps1
-It will check if all Exchange Services needed for this solution are running.
-
+#### ControlMailboxDatabase01.bat
+#### ControlMailboxDatabase02.bat
 #### ControlMailboxDatabase.ps1
-It will be called by start.bat/stop.bat via RemoteExchange-ECX.ps1 to mount/dismount a mailbox database.
+
+#### SetEnvironment.bat
