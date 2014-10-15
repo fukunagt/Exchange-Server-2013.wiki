@@ -169,7 +169,7 @@ PS > Dismount-Database -Identity DB01
    1. Check out the box of **Follow the default dependency**. Then, select the virtual computer name resource (ex. vcom) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
-      * Start Path: ControlActiveDirectory01.bat <Your Mailbox Database ID (ex. DB01)>
+      * Start Path: ControlActiveDirectory01.bat **Your Mailbox Database ID (ex. DB01)**
       * Stop Path:  (NULL)
 1. Change dependency of the mirror disk resource (ex. md).
    1. Right click the mirror disk resource and click **Property**.
@@ -182,8 +182,8 @@ PS > Dismount-Database -Identity DB01
    1. Check out the box of **Follow the default dependency**. Then, select the mirror disk resource (ex. md) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
-      * Start Path: ControlMailboxDatabase01.bat <Your Mailbox Database ID (ex. DB01)> Mount
-      * Stop Path:  ControlMailboxDatabase01.bat <Your Mailbox Database ID (ex. DB01)> Dismount
+      * Start Path: ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Mount
+      * Stop Path:  ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Dismount
 1. Click **Entire Dependency** and check it (see below). Then, apply the configuration file.
 1. Change to **Operation Mode** and start up the failover group.
 
@@ -200,6 +200,8 @@ PS > Dismount-Database -Identity DB01
 Please use Outlook or OWA (Outlook Web App) for mail send/receive test.
 
 ### Outlook 2013
+1. Install Outlook 2013 on your PC in the same domain.
+1. 
 
 ### OWA (Outlook Web App) 
 1. Launch a web browser.
