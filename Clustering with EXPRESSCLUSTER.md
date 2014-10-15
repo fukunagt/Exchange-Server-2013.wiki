@@ -185,6 +185,14 @@ PS > Dismount-Database -Identity DB01
       * Start Path: ControlMailboxDatabase01.bat <Your Mailbox Database ID (ex. DB01)> Mount
       * Stop Path:  ControlMailboxDatabase01.bat <Your Mailbox Database ID (ex. DB01)> Dismount
 1. Click **Entire Dependency** and check it (see below). Then, apply the configuration file.
+|Depth|Resource Type                  |Resource Name       |
+|0    |1st application resource       |appli-check-service |
+|1    |Floating IP resource           |fip                 |
+|2    |Virtual computer name resource |vcom                |
+|3    |2nd application resource       |appli-control-AD    |
+|4    |Mirror disk resource           |md                  |
+|5    |3rd application resource       |appli-control-DB    |
+
 ```
  Depth   Resource Type                    Resource Name
 -------+--------------------------------+---------------------
