@@ -138,44 +138,63 @@ PS > Dismount-Database -Identity DB01
 1. Copy following scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
    * CheckExchangeServices01.bat
    * CheckExchangeServices02.bat
+   * CheckExchangeServices.ps1
    * ControlActiveDirectory01.bat
    * ControlActiveDirectory02.bat
+   * ControlActiveDirectory.ps1
    * ControlMailboxDatabase01.bat
    * ControlMailboxDatabase02.bat
-   * CheckExchangeServices.ps1
-   * ControlActiveDirectory.ps1
    * ControlMailboxDatabase.ps1
+   * SetEnvironment.bat
 1. Check and change parameters to match your cluster environment in **SetEnvironment.bat**.
 1. Copy the all scripts to EXPRESSCLUSTER bin path (ex. C:\Program Files\EXPRESSCLUSTER\bin) on all cluster nodes.
 1. Stop the failover group on WebManager.
 1. Change to **Config Mode**.
 1. Add 1st application resource (ex. appli-check-service).
-   1. Right click a failover group and click **Add Resource**.
+   1. Right click the failover group and click **Add Resource**.
    1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
    1. Check out the box of **Follow the default dependency** and click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
       * Start Path: CheckExchangeServices01.bat 
       * Stop Path:  (NULL)
-1. (FIXME) Change dependency of fip and vcom.
+1. Change dependency of the floating IP resource (ex. fip).
+   1. Right click the floating IP resoruce and click **Property**.
+   1. Click **Dependency** tab.
+   1. Check out the box of **Follow the default dependency**. Then, select the 1st application resource (ex. appli-check-service) and click **Add**.
+   1. Click **OK**.
 1. Add 2nd application resource (ex. appli-control-AD).
    1. Right click a failover group and click **Add Resouce**.
    1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
-   1. Check out the box of **Follow the default dependency** and XXXXX. Then, click **Next**.
+   1. Check out the box of **Follow the default dependency**. Then, select the virtual computer name resource (ex. vcom) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
       * Start Path: ControlActiveDirectory01.bat <Your Mailbox Database ID (ex. DB01)>
       * Stop Path:  (NULL)
-1. (FIXME) Change dependency of md.
+1. Change dependency of the mirror disk resource (ex. md).
+   1. Right click the mirror disk resource and click **Property**.
+   1. Click **Dependency** tab.
+   1. Select the 2nd application resource (ex. appli-control-AD) and click **Add**.
+   1. Click **OK**.
 1. Add 3rd application resource (ex. appli-control-DB). 
    1. Right click a failover group and click **Add Resouce**.
    1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
-   1. Check out the box of **Follow the default dependency** and XXXXX. Then, click **Next**.
+   1. Check out the box of **Follow the default dependency**. Then, select the mirror disk resource (ex. md) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
-      * Start Path: ControlMailboxDatabase01.bat DB01 Mount
-      * Stop Path:  ControlMailboxDatabase01.bat DB01 Dismount
-1. Apply the configuration file.
+      * Start Path: ControlMailboxDatabase01.bat <Your Mailbox Database ID (ex. DB01)> Mount
+      * Stop Path:  ControlMailboxDatabase01.bat <Your Mailbox Database ID (ex. DB01)> Dismount
+1. Click **Entire Dependency** and check it (see below). Then, apply the configuration file.
+```
+ Depth   Resource Type                    Resource Name
+-------+--------------------------------+---------------------
+ 0       1st application resource         appli-check-service
+ 1       Floating IP resource             fip
+ 2       Virtual computer name resource   vcom
+ 3       2nd application resource         appli-control-AD
+ 4       Mirror disk resource             md
+ 5       3rd application resource         appli-control-DB
+```
 
 ## Mail Send/Receive Test
 Please use Outlook or OWA (Outlook Web App) for mail send/receive test.
