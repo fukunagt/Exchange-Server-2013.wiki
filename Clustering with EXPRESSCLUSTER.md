@@ -27,7 +27,7 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 ## Prerequisites for Exchange Server 2013
 Please visit the [TechNet](http://technet.microsoft.com/en-us/library/bb691354(v=exchg.150).aspx).
 
-Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... :stuck_out_tongue: 
+Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... :stuck_out_tongue: At last, I prepared 8 GB for him (or her).
 
 ## Prerequisites for EXPRESSCLUSTER X
 1. Partitions for data mirroring
@@ -91,8 +91,14 @@ You need to add cluster nodes to **Organization Management** of Microsoft Exchan
 # TIP: You can create your own customizations and put them in My Documents\WindowsPowerShell\profile.ps1
 # Anything in profile.ps1 will then be run every time you start the shell. 
 #
+$ErrorControlMailboxDatabase = 90
 
 .\ControlMailboxDatabase.ps1
+$bRet = $?
+if ($bRet -eq $False)
+{
+        exit $ErrorControlMailboxDatabase
+}
 ```
 
 ## Install EXPRESSCLUSTER
