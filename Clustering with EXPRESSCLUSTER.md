@@ -223,7 +223,6 @@ The standard output of the scripts will be saved EXPRESSCLUSTER log file (ex. C:
 #### CheckExchangeServices01.bat
 #### CheckExchangeServices02.bat
 #### CheckExchangeServices.ps1
-
 #### ControlActiveDirectory01.bat
 #### ControlActiveDirectory02.bat
 #### ControlActiveDirectory.ps1
@@ -257,9 +256,7 @@ The standard output of the scripts will be saved EXPRESSCLUSTER log file (ex. C:
                                                    * msExchHostServerLink
                                                    * name
 ```
-
 #### ControlMailboxDatabase01.bat
 #### ControlMailboxDatabase02.bat
 #### ControlMailboxDatabase.ps1
-
 #### SetEnvironment.bat
