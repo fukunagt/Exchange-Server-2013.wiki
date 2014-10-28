@@ -1,6 +1,8 @@
+<!-- Comment out
 ## Index
 * [Disclaimer](#disclaimer)
 * [About This Page](#about-this-page)
+-->
 
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page! :thumbsup: 
@@ -221,11 +223,22 @@ The standard output of the scripts will be saved EXPRESSCLUSTER log file (ex. C:
 
 ### The Purpose of the Scripts
 #### CheckExchangeServices01.bat
+It is to execute CheckExchangeServices02.bat.
+
 #### CheckExchangeServices02.bat
+It is to execute CheckExchangeServices.ps1.
+
 #### CheckExchangeServices.ps1
+It is to check if all Exchange services are running.
+
 #### ControlActiveDirectory01.bat
+It is to execute ControlActiveDirectory02.bat.
+
 #### ControlActiveDirectory02.bat
+It is to execute ControlActiveDirectory.ps1.
+
 #### ControlActiveDirectory.ps1
+It is to change the following parameters in an Active Directory.
 ```
 *: This attribute will be primary/secondary server name.
 
@@ -257,6 +270,13 @@ The standard output of the scripts will be saved EXPRESSCLUSTER log file (ex. C:
                                                    * name
 ```
 #### ControlMailboxDatabase01.bat
+It is to execute ControlMailboxDatabase02.bat.
+
 #### ControlMailboxDatabase02.bat
+It is to execute ControlMailboxDatabase.ps1
+
 #### ControlMailboxDatabase.ps1
+It is to mount/dismount a mailbox database.
+
 #### SetEnvironment.bat
+It is to set some system environments to execute the scripts.
