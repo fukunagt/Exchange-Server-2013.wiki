@@ -11,7 +11,7 @@
 This page describes how to create a **Exchange Server 2013 cluster with EXPRESSCLUSTER X**.
 
 ## Evaluation Environment
-I have created a 2-nodes cluster with single domain controller as below. I have evaluated Act/Std and Act/Act cluster. I hope you can create a 3-nodes or more-nodes cluster with following steps. If you can create that kind of many-nodes cluster, please let me know.
+I have created a 2-nodes cluster with single Active Directory as below. I have evaluated Act/Std and Act/Act cluster. I hope you can create a 3-nodes or more-nodes cluster with following steps. If you can create that kind of many-nodes cluster, please let me know.
 ```
 +--------------------------+
 | Active Directory         |
