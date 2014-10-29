@@ -25,6 +25,9 @@ I hope you can create a 3 or more nodes cluster with following steps. If you can
 * Exchange Server 2013 Enterprise CU6
 * EXPRESSCLUSTER X 3.2
 
+### Client Machine
+* Windows Server 2012 R2 Datacenter
+* Office Professional Plus 2013
 
 ## Prerequisites for Exchange Server 2013
 Please visit the [TechNet](http://technet.microsoft.com/en-us/library/bb691354(v=exchg.150).aspx).
