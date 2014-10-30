@@ -58,7 +58,7 @@ I have created a 2-nodes cluster with single Active Directory as below. I have e
 ## Prerequisites for Exchange Server 2013
 Please visit the [TechNet](http://technet.microsoft.com/en-us/library/bb691354(v=exchg.150).aspx).
 
-Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... :stuck_out_tongue: At last, I prepared 8 GB for him (or her).
+Anyway, you need **a lot of memory**. In my lab, I need at least **6 GB** to run Exchange Server services smoothly. He (or She) is so greedy... At last, I prepared 8 GB for him (or her).
 
 ## Prerequisites for EXPRESSCLUSTER X
 1. Partitions for data mirroring
@@ -143,9 +143,10 @@ if ($bRet -eq $False)
 1. Add a secondary node.
 1. Setup a failover group.
 1. Add following group resources.
-   1. Floating IP Address (fip)
+   1. Floating IP (fip)
    1. Mirror Disk (md)
    1. Virtual Computer Name (vcom)
+      * Floating IP and virtual computer name resource are optional for this clustering method. If you want to use OWA, these are useful for the user to access to a mailbox. But, if you want to use just only Outlook, these resource are not needed. 
 1. Add any monitor resource if you want to setup.
 1. Apply the cluster configuration that you have created.
 1. Start a cluster.
