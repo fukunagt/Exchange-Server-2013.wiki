@@ -151,7 +151,7 @@ PS > Dismount-Database -Identity DB01
 1. Click **Browse** and select the mailbox database that you created.
 
 ## Setup Scripts to Control a Mailbox Database
-1. Copy following scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/tree/master/script) to your PC.
+1. Copy following scripts from [the repository](https://github.com/fukunagt/Exchange-Server-2013/releases) to your PC.
    * CheckExchangeServices01.bat
    * CheckExchangeServices02.bat
    * CheckExchangeServices.ps1
