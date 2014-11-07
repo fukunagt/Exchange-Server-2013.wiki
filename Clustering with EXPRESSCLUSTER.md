@@ -174,6 +174,7 @@ PS > Dismount-Database -Identity DB01
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
       * Start Path: CheckExchangeServices01.bat 
       * Stop Path:  (NULL)
+   1. Click **Tuning** and set **3600 or longer** for **Timeout** for **Start**. By default, the application resource waits 1800 (= RetryCount x RetryInterval) seconds for all Exchange services to be running. If any services are not running, the application resource starts them and waits 1800 seconds for them to be running. Services can take up to 3600 seconds to start. It is recommended to set the Timeout value to 3600 or longer (= RetryCount x RetryInterval + some buffer).
 1. Change dependency of the floating IP resource (ex. fip).
    1. Right click the floating IP resoruce and click **Property**.
    1. Click **Dependency** tab.
