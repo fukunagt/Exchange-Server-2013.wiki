@@ -8,7 +8,7 @@
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page!
 
 ## About This Page
-This page describes how to create a **Exchange Server 2013 cluster with EXPRESSCLUSTER X**.
+This page describes how to create a **Exchange Server 2013 cluster with EXPRESSCLUSTER X**. The official documentation is available on http://www.nec.com/en/global/prod/expresscluster/en/support/Setup.html.
 
 ## Evaluation Environment
 I have created a 2-nodes cluster with single Active Directory as below. I have evaluated Act/Std and Act/Act cluster. I hope you can create a 3-nodes or more-nodes cluster with following steps. If you can create that kind of many-nodes cluster, please let me know.
@@ -175,6 +175,7 @@ PS > Dismount-Database -Identity DB01
       * Start Path: CheckExchangeServices01.bat 
       * Stop Path:  (NULL)
    1. Click **Tuning** and set **3600 or longer** for **Timeout** for **Start**. By default, the application resource waits 1800 (= RetryCount x RetryInterval) seconds for all Exchange services to be running. If any services are not running, the application resource starts them and waits 1800 seconds for them to be running. Services can take up to 3600 seconds to start. It is recommended to set the Timeout value to 3600 or longer (= RetryCount x RetryInterval + some buffer).
+   1. Set **0** for **Normal Return Value**.
 1. Change dependency of the floating IP resource (ex. fip).
    1. Right click the floating IP resoruce and click **Property**.
    1. Click **Dependency** tab.
@@ -188,6 +189,11 @@ PS > Dismount-Database -Identity DB01
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
       * Start Path: ControlActiveDirectory01.bat **Your Mailbox Database ID (ex. DB01)**
       * Stop Path:  (NULL)
+   1. Click **Tuning** and set **0** for **Normal Return Value** on the **Parameter** tab.
+   1. Click the **Start** tab and set the following parameters.
+      * Domain: your domain name
+      * Account: a user belonging to the **Schema Admins** group
+      * Password: password for the above user
 1. Change dependency of the mirror disk resource (ex. md).
    1. Right click the mirror disk resource and click **Property**.
    1. Click **Dependency** tab.
@@ -201,6 +207,15 @@ PS > Dismount-Database -Identity DB01
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
       * Start Path: ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Mount
       * Stop Path:  ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Dismount
+   1. Click **Tuning** and set **0** for **Normal Return Value** on the **Parameter** tab.
+   1. Click the **Start** tab and set the following parameters.
+      * Domain: your domain name
+      * Account: a user belonging to the **Organization Management** group
+      * Password: password for the above user
+   1. Click the **Stop** tab and set the following parameters.
+      * Domain: your domain name
+      * Account: a user belonging to the **Organization Management** group
+      * Password: password for the above user
 1. Click **Entire Dependency** and check it (see below). Then, apply the configuration file.
 1. Change to **Operation Mode** and start up the failover group.
 
