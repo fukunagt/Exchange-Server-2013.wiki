@@ -1,8 +1,19 @@
-<!-- Comment out
 ## Index
 * [Disclaimer](#disclaimer)
 * [About This Page](#about-this-page)
--->
+* [Evaluation Environment](#evaluation-environment)
+* [Prerequisites for Exchange Server 2013](#prerequisites-for-exchange-server-2013)
+* [Prerequisites for EXPRESSCLUSTER X]
+* [Install Exchange Server]
+* [Check and Change Execution Policy for PowerShell]
+* [Copy RemoteExchange.ps1 and Modify It]
+* [Install EXPRESSCLUSTER]
+* [Create a Base Cluster]
+* [Create a Mailbox Database]
+* [Setup Mailbox Users]
+* [Setup Scripts to Control a Mailbox Database](#setup-scripts-to-control-a-mailbox-database)
+* [Send and Receive Email Test](#send-and-receive-email-test)
+* [Appendix](#appendix)
 
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page!
@@ -228,8 +239,8 @@ PS > Dismount-Database -Identity DB01
 |4    |Mirror disk resource          |md                 |
 |5    |3rd application resource      |appli-control-DB   |
 
-## Mail Send/Receive Test
-Please use Outlook or OWA (Outlook Web App) for mail send/receive test. And please check you can send/receive emails after failover/failback.
+## Send and Receive Email Test
+Please use Outlook or OWA (Outlook Web App) for send/receive test. And please check you can send/receive emails after failover/failback.
 
 ### Outlook 2013
 1. Log on your PC with administrators account.
