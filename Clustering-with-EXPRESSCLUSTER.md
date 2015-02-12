@@ -14,11 +14,9 @@
 * [Setup Scripts to Control a Mailbox Database](#setup-scripts-to-control-a-mailbox-database)
 * [Send and Receive Email Test](#send-and-receive-email-test)
 * [Appendix](#appendix)
-* [Appendix](#appendix)
  * [How to Create Active-Active Cluster](#how-to-create-active-active-cluster)
  * [How to Debug the Scripts](#how-to-debug-the-scripts)
  * [The Purpose of the Scripts](#the-purpose-of-the-scripts)
-
 
 ## Disclaimer
 **The information in this site is "AS IS" with no warranties, and confers no rights.** Anyway, enjoy this page!
@@ -182,7 +180,7 @@ PS > Dismount-Database -Identity DB01
 1. Copy the all scripts to EXPRESSCLUSTER bin path (ex. C:\Program Files\EXPRESSCLUSTER\bin) on all cluster nodes.
 1. Stop the failover group on WebManager.
 1. Change to **Config Mode**.
-1. Add 1st application resource (ex. appli-check-service).
+1. Add 1st application resource (ex. appli-check-service-DB01).
    1. Right click the failover group and click **Add Resource**.
    1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
    1. Uncheck the box of **Follow the default dependency** and click **Next**.
@@ -192,12 +190,12 @@ PS > Dismount-Database -Identity DB01
       * Stop Path:  (NULL)
    1. Click **Tuning** and set **3600 or longer** for **Timeout** for **Start**. By default, the application resource waits 1800 (= RetryCount x RetryInterval) seconds for all Exchange services to be running. If any services are not running, the application resource starts them and waits 1800 seconds for them to be running. Services can take up to 3600 seconds to start. It is recommended to set the Timeout value to 3600 or longer (= RetryCount x RetryInterval + some buffer).
    1. Set **0** for **Normal Return Value**.
-1. Change dependency of the floating IP resource (ex. fip).
+1. Change dependency of the floating IP resource (ex. fip-DB01).
    1. Right click the floating IP resoruce and click **Property**.
    1. Click **Dependency** tab.
-   1. Uncheck the box of **Follow the default dependency**. Then, select the 1st application resource (ex. appli-check-service) and click **Add**.
+   1. Uncheck the box of **Follow the default dependency**. Then, select the 1st application resource (ex. appli-check-service-DB01) and click **Add**.
    1. Click **OK**.
-1. Add 2nd application resource (ex. appli-control-AD).
+1. Add 2nd application resource (ex. appli-control-AD-DB01).
    1. Right click a failover group and click **Add Resouce**.
    1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
    1. Uncheck the box of **Follow the default dependency**. Then, select the virtual computer name resource (ex. vcom) and click **Add**. After that, click **Next**.
@@ -210,15 +208,15 @@ PS > Dismount-Database -Identity DB01
       * Domain: your domain name
       * Account: a user belonging to the **Schema Admins** group
       * Password: password for the above user
-1. Change dependency of the mirror disk resource (ex. md).
+1. Change dependency of the mirror disk resource (ex. md-DB01).
    1. Right click the mirror disk resource and click **Property**.
    1. Click **Dependency** tab.
-   1. Select the 2nd application resource (ex. appli-control-AD) and click **Add**.
+   1. Select the 2nd application resource (ex. appli-control-AD-DB01) and click **Add**.
    1. Click **OK**.
-1. Add 3rd application resource (ex. appli-control-DB). 
+1. Add 3rd application resource (ex. appli-control-DB-DB01). 
    1. Right click a failover group and click **Add Resouce**.
    1. Select **application resource** for **Type** and set a resource name for **Name**. Then, click **Next**.
-   1. Uncheck the box of **Follow the default dependency**. Then, select the mirror disk resource (ex. md) and click **Add**. After that, click **Next**.
+   1. Uncheck the box of **Follow the default dependency**. Then, select the mirror disk resource (ex. md-DB01) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
       * Start Path: ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Mount
@@ -235,14 +233,14 @@ PS > Dismount-Database -Identity DB01
 1. Click **Entire Dependency** and check it (see below). Then, apply the configuration file.
 1. Change to **Operation Mode** and start up the failover group.
 
-|Depth|Resource                      |Name               |
-|:----|:-----------------------------|:------------------|
-|0    |1st application resource      |appli-check-service|
-|1    |Floating IP resource          |fip                |
-|2    |Virtual computer name resource|vcom               |
-|3    |2nd application resource      |appli-control-AD   |
-|4    |Mirror disk resource          |md                 |
-|5    |3rd application resource      |appli-control-DB   |
+|Depth|Resource                      |Name                    |
+|:----|:-----------------------------|:-----------------------|
+|0    |1st application resource      |appli-check-service-DB01|
+|1    |Floating IP resource          |fip-DB01 (optional)     |
+|2    |Virtual computer name resource|vcom-DB01 (optional)    |
+|3    |2nd application resource      |appli-control-AD-DB1    |
+|4    |Mirror disk resource          |md-DB01                 |
+|5    |3rd application resource      |appli-control-DB-DB01   |
 
 ## Send and Receive Email Test
 Please use Outlook or OWA (Outlook Web App) for send/receive test. And please check you can send/receive emails after failover/failback.
@@ -258,6 +256,27 @@ Please use Outlook or OWA (Outlook Web App) for send/receive test. And please ch
 1. Access to **https://(floating IP address or virtual computer name)/owa**.
 
 ## Appendix
+### How to Create Active-Active Cluster
+If you want to create an Active-Active cluster, you need one more failover group to control the other mailbox databaase. If you use a mirror disk resource, the resources of second failover group will be as follow.
+
+|Depth|Resource                      |Name                    |
+|:----|:-----------------------------|:-----------------------|
+|0    |1st application resource      |appli-check-service-DB02|
+|1    |Floating IP resource          |fip-DB02 (optional)     |
+|2    |Virtual computer name resource|vcom-DB02 (optional)    |
+|3    |2nd application resource      |appli-control-AD-DB02   |
+|4    |Mirror disk resource          |md-DB02                 |
+|5    |3rd application resource      |appli-control-DB-DB02   |
+
+* appli-control-AD-DB02
+ * **Start Path** should be below;
+   * Start Path: ControlActiveDirectory01.bat **DB02**
+
+* appli-control-DB-DB02
+ * **Start Path** and **Stop Path** should be as below;
+    * Start Path: ControlMailboxDatabase01.bat **DB02** Mount
+    * Stop Path:  ControlMailboxDatabase01.bat **DB02** Dismount
+
 ### How to Debug the Scripts
 The standard output of the scripts will be saved EXPRESSCLUSTER log file (ex. C:\Program Files\EXPRESSCLUSTER\log\scrpl*.log).
 
