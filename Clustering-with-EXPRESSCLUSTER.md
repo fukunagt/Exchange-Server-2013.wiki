@@ -201,7 +201,7 @@ PS > Dismount-Database -Identity DB01
    1. Uncheck the box of **Follow the default dependency**. Then, select the virtual computer name resource (ex. vcom) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
-      * Start Path: ControlActiveDirectory01.bat **Your Mailbox Database ID (ex. DB01)**
+      * Start Path: ControlActiveDirectory01.bat **Mailbox Database (ex. DB01)**
       * Stop Path:  (NULL)
    1. Click **Tuning** and set **0** for **Normal Return Value** on the **Parameter** tab.
    1. Click the **Start** tab and set the following parameters.
@@ -219,8 +219,8 @@ PS > Dismount-Database -Identity DB01
    1. Uncheck the box of **Follow the default dependency**. Then, select the mirror disk resource (ex. md-DB01) and click **Add**. After that, click **Next**.
    1. Check **Retry Count** or **Failover Threshold** and click **Next**.
    1. Check **Non-Resident** and set following parameter for **Start Path**. Then, click **Finish**.
-      * Start Path: ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Mount
-      * Stop Path:  ControlMailboxDatabase01.bat **Your Mailbox Database ID (ex. DB01)** Dismount
+      * Start Path: ControlMailboxDatabase01.bat **Mailbox Database (ex. DB01)** Mount
+      * Stop Path:  ControlMailboxDatabase01.bat **Mailbox Database (ex. DB01)** Dismount
    1. Click **Tuning** and set **0** for **Normal Return Value** on the **Parameter** tab.
    1. Click the **Start** tab and set the following parameters.
       * Domain: your domain name
