@@ -44,7 +44,7 @@ Review the requirements from the last section and then fill out the tables of th
 - Machine 2 Standby Server
 - Machine 3 Client Machine
 
-Table 1: System Network Configuration
+**Table 1: System Network Configuration**
 
 | Machine | Host name | Network Connection | IP Address | Subnet Mask | Default Gateway | DNS Server |
 | ---	| ---	| ---	| ---	| ---	| ---	| ---	|
@@ -55,7 +55,7 @@ Table 1: System Network Configuration
 - Floating IP (FIP) address:
 - Management IP address:
 
-Table 2: System OS and Disk Configuration
+**Table 2: System OS and Disk Configuration**
 
 | Machine	| OS	| Disk 0 (OS Disk)		| Disk 1 (Data Disk)	|
 | ----		| ----	| ----				| ----			|
@@ -65,7 +65,7 @@ Table 2: System OS and Disk Configuration
 
 \* The size must be large enough to store all data, and log files for a given MSSQL Database to meet current and expected future needs.
 
-Table 3: System Logins and Passwords
+**Table 3: System Logins and Passwords**
 
 | 				| Login	| Password	|
 | ----				| ----	| ----	|
@@ -145,20 +145,17 @@ Installing SQL Server on Primary Server and Secondary Server
 ## EXPRESSCLUSTER X Installation
 ### Install EXPRESSCLUSTER on the Primary & Standby Server (Machine 1&2)
 1. Install the EXPRESSCLUSTER Server RPM on all server(s) that constitute the cluster by following the procedures below.
-
-		**Note**: Log in as root user when installing the EXPRESSCLUSTER Server RPM.
-
+   **Note**: Log in as root user when installing the EXPRESSCLUSTER Server RPM.
 2. Mount the installation CD-ROM.
-    3. Run the rpm command to install the package file. The installation RPM varies depending on the products Navigate to the folder, /Linux/3.0/en/server, in the CD-ROM and run the following:
-
-				rpm -i expresscls-[version].[architecture].rpm
-
-		4. When the installation is completed, unmount the installation CD-ROM.
-
-		5. License Registration: Log on to the master server as root user and run the following command.
-
-				clplcnsc -i <filepath> -p <PRODUCT-ID>
-
+3. Run the rpm command to install the package file. The installation RPM varies depending on the products Navigate to the folder, /Linux/3.0/en/server, in the CD-ROM and run the following:
+   ```sh
+   rpm -i expresscls-[version].[architecture].rpm
+   ```
+4. When the installation is completed, unmount the installation CD-ROM.
+5. License Registration: Log on to the master server as root user and run the following command.
+   ```sh
+   clplcnsc -i <filepath> -p <PRODUCT-ID>
+   ```
 			When the command is successfully executed, the message "Command succeeded." is displayed in the console
 
 			**Note**: Here, specify the filepath to the license file by the -i option & the productID by the -p option.
@@ -167,132 +164,105 @@ Installing SQL Server on Primary Server and Secondary Server
 
 			**Note**: For registering the license from the command line refer to EXPRESSCLUSTER, Installation and Configuration Guide.
 
-	2. Restart the Primary and Standby Servers (Machines 1 & 2)
-
-	First restart the Primary Server and then restart the Standby Server
-
+2. Restart the Primary and Standby Servers (Machines 1 & 2)
+<!--
+   First restart the Primary Server and then restart the Standby Server
+-->
 ## iSCSI Target and Initiator configuration 
-
-	1. iSCSI Target Configuration
-
-		Configure the storage to be used as the Target Server.
-
-	2. ISCSI Target Configuration
-
-		Use the Primary Server and Secondary server as the Initiator 1 and 2 respectively
+1. iSCSI Target Configuration
+   Configure the storage to be used as the Target Server.
+2. ISCSI Target Configuration
+   Use the Primary Server and Secondary server as the Initiator 1 and 2 respectively
 
 ## Base Cluster Setup
-
-	This chapter describes the steps to create a cluster using EXPRESSCLUSTER Manager running on the Management Console/ Client (Machine 3).
-
-	Verify JRE v.1.5.0.6 or newer is installed on the Management Console/Test Client (Machine 3). If necessary, install JRE by performing the following steps:
-
-	1. Install Java Runtime Environment (JRE)
-
-		1. Run jre-1_5_0 <build and platform version>.exe (a compatible JRE distribution can be found in the jre folder on the EXPRESSCLUSTER CD).
-		2. On the License Agreement screen, verify the default Typical setup option button is selected. Click Accept.
-		3. On the Installation Completed screen, click Finish.
-
-	2. Start the cluster manager
-
-		The cluster manager is started by accessing port 29003 from the web browser of any of the nodes (Machine1 or Machine 2). Example: http://localhost:29003
-
-	3. Create a cluster
-
-		For all of the steps below, refer to Table 1 for the IP addresses and server names.
-
-		1. When the cluster manager is opened for the first time, a pop up will appear which has three options. Click on "Start cluster generation wizard".
-		2. A new window opens where the name of the cluster can be specified and cluster generation begins.
-		3. Type a cluster name. Example: cluster
-		4. Type the Management IP address and click Next.
-		5. In the next window, the server on which the cluster creation has started is already added. Click Add to add another server to this cluster.
-		6. Provide the hostname or the IP address of the second server and click OK.
-		7. Now both servers will appear on the list. Click Next.
-		8. EXPRESSCLUSTER X automatically detects the IP addresses of the servers, which can be seen on this screen. Select the network to be used for the Heartbeat path as type Kernel Mode. If Mirroring is also occurring through the same network cards, then specify the Mirror connect settings in the respective network fields. Click the dropdown button on the "Mirror Disk Connect" and select the connect number (e.g.: mdc1). Click Next.
-		9. For this guide, the NP resolutions resources are not configured. Click Next.
-
-	4. Create a failover group
-
-		For all of the steps below, refer to Table 1 for the IP addresses and server names. 
-
-		1. Now the cluster generation wizard is in the groups section.
-		2. Click Add to add a group.
-		3. In the newly opened window, select the type of the group as Failover and give this group a name (e.g.:Failover_MSSQL ) and click Next and then click next.
-		4. Leave the default options for the group attribute settings and click Next
-
-	5. Create floating IP and disk resource
-
-		1. Now in the group resources section of the Cluster generation wizard.
-		2. Click on Add to add a resource.
-		3. In the next window, to add a Floating IP Resource (FIP) select "floating ip resource" from the drop down list. Click Next.
-		4. By default, the FIP resource is not dependent on any other resources. Follow the default dependency and click Next.
-		5. Use the default options and click Next.
-		6. Provide a floating IP address that is not used by any other network element. Click Finish.
-		7. Again click Add to add a Disk Resource.
-		8. In the next window, to add a Disk Resource. Select "Disk resource" from the drop down list. Click Next.
-		9. Again, follow the default dependency. Click Next.
-		10. Use the default options and click Next.
-		11. Now in Common Tab Select Disk type as disk , In file system select file system type, in Device Name Select the UUID of Target disk which will be used as data partition, in Mount Point give the name of mount point that will be used to access target disk.
-		12. Click Finish.
-		13. To add FIP monitor, Right click on "Monitors" in web manager.
-		14. Select "Add monitor resource"
-		15.  Select FIP monitor from type drop down and give name to the monitor resource (eg. fipw_monitor) and click Next.
-		16. In the Target resource field. Click on Browse. Select the FIP resource and click OK. Click Next.
-		17. In the Recovery target field, click Browse. Now click on Failover group and click OK.
-		18. Click Finish to add the FIP monitor resource.
-
-	6. Upload the cluster configuration and initialize the cluster
-
-		1. In the Cluster Manager window, to apply the configuration, click the File menu and then apply the Configuration File.
-		2. After the upload is completed, change the mode of the Cluster Manager to Operation Mode.
-		3. Restart Cluster Manager and start the cluster. Click on the Service menu and then click on Start Cluster.
-		4. In the Cluster Manager window, all icons in the tree view should now be green
-
+This chapter describes the steps to create a cluster using EXPRESSCLUSTER Manager running on the Management Console/ Client (Machine 3).
+Verify JRE v.1.5.0.6 or newer is installed on the Management Console/Test Client (Machine 3). If necessary, install JRE by performing the following steps:
+1. Install Java Runtime Environment (JRE)
+   1. Run jre-1_5_0 <build and platform version>.exe (a compatible JRE distribution can be found in the jre folder on the EXPRESSCLUSTER CD).
+   2. On the License Agreement screen, verify the default Typical setup option button is selected. Click Accept.
+   3. On the Installation Completed screen, click Finish.
+2. Start the cluster manager
+   The cluster manager is started by accessing port 29003 from the web browser of any of the nodes (Machine1 or Machine 2). Example: http://localhost:29003
+3. Create a cluster
+For all of the steps below, refer to Table 1 for the IP addresses and server names.
+   1. When the cluster manager is opened for the first time, a pop up will appear which has three options. Click on "Start cluster generation wizard".
+   2. A new window opens where the name of the cluster can be specified and cluster generation begins.
+   3. Type a cluster name. Example: cluster
+   4. Type the Management IP address and click Next.
+   5. In the next window, the server on which the cluster creation has started is already added. Click Add to add another server to this cluster.
+   6. Provide the hostname or the IP address of the second server and click OK.
+   7. Now both servers will appear on the list. Click Next.
+   8. EXPRESSCLUSTER X automatically detects the IP addresses of the servers, which can be seen on this screen. Select the network to be used for the Heartbeat path as type Kernel Mode. If Mirroring is also occurring through the same network cards, then specify the Mirror connect settings in the respective network fields. Click the dropdown button on the "Mirror Disk Connect" and select the connect number (e.g.: mdc1). Click Next.
+   9. For this guide, the NP resolutions resources are not configured. Click Next.
+4. Create a failover group
+   For all of the steps below, refer to Table 1 for the IP addresses and server names. 
+   1. Now the cluster generation wizard is in the groups section.
+   2. Click Add to add a group.
+   3. In the newly opened window, select the type of the group as Failover and give this group a name (e.g.:Failover_MSSQL ) and click Next and then click next.
+   4. Leave the default options for the group attribute settings and click Next
+5. Create floating IP and disk resource
+   1. Now in the group resources section of the Cluster generation wizard.
+   2. Click on Add to add a resource.
+   3. In the next window, to add a Floating IP Resource (FIP) select "floating ip resource" from the drop down list. Click Next.
+   4. By default, the FIP resource is not dependent on any other resources. Follow the default dependency and click Next.
+   5. Use the default options and click Next.
+   6. Provide a floating IP address that is not used by any other network element. Click Finish.
+   7. Again click Add to add a Disk Resource.
+   8. In the next window, to add a Disk Resource. Select "Disk resource" from the drop down list. Click Next.
+   9. Again, follow the default dependency. Click Next.
+  10. Use the default options and click Next.
+  11. Now in Common Tab Select Disk type as disk , In file system select file system type, in Device Name Select the UUID of Target disk which will be used as data partition, in Mount Point give the name of mount point that will be used to access target disk.
+  12. Click Finish.
+  13. To add FIP monitor, Right click on "Monitors" in web manager.
+  14. Select "Add monitor resource"
+  15.  Select FIP monitor from type drop down and give name to the monitor resource (eg. fipw_monitor) and click Next.
+  16. In the Target resource field. Click on Browse. Select the FIP resource and click OK. Click Next.
+  17. In the Recovery target field, click Browse. Now click on Failover group and click OK.
+  18. Click Finish to add the FIP monitor resource.
+6. Upload the cluster configuration and initialize the cluster
+   1. In the Cluster Manager window, to apply the configuration, click the File menu and then apply the Configuration File.
+   2. After the upload is completed, change the mode of the Cluster Manager to Operation Mode.
+   3. Restart Cluster Manager and start the cluster. Click on the Service menu and then click on Start Cluster.
+   4. In the Cluster Manager window, all icons in the tree view should now be green
 <!--
 [Figure 1](fig1.jpg) Live cluster
 -->
 
 ## SQL Server Cluster Setup
-
-	1. Change the group and user permissions of the disk resource mount point
-
-		1. Change the owner and group of the mount point for the disk resource.
-
-				sudo chown mssql:mssql /mssql/data/
-
-			/mssql/data is mount point of the shared storage.
-
-		2. Use mssql-conf to change the default data directory with the set command
-
-				sudo /opt/mssql/bin/mssql-conf set filelocation.defaultdatadir /mssql/data
-
-		3. Restart the SQL Server service
-
-				sudo systemctl restart mssql-server
-
-	To configure MSSQL Database server cluster we will configure its service with EXPRESSCLUSTER. Change the default path of the database to a path on the data partition.
-
-	2. Change the default master database file directory location
+1. Change the group and user permissions of the disk resource mount point
+   1. Change the owner and group of the mount point for the disk resource.
+   ```sh
+   sudo chown mssql:mssql /mssql/data/
+   ```
+   /mssql/data is mount point of the shared storage.
+   2. Use mssql-conf to change the default data directory with the set command
+   ```sh
+   sudo /opt/mssql/bin/mssql-conf set filelocation.defaultdatadir /mssql/data
+   ```
+   3. Restart the SQL Server service
+   ```sh
+   sudo systemctl restart mssql-server
+   ```
+   To configure MSSQL Database server cluster we will configure its service with EXPRESSCLUSTER. Change the default path of the database to a path on the data partition.
+2. Change the default master database file directory location
 
 		Use mssql-conf to change the default master database directory
 
 			sudo /opt/mssql/bin/mssql-conf set filelocation.masterdatafile /mssql/data/master.mdf
 			sudo /opt/mssql/bin/mssql-conf set filelocation.masterlogfile /mssql/data/mastlog.ldf
 
-	3. Move the master.mdf and master.ldf
-
-		1. Stop the MSSQL Server Service
+3. Move the master.mdf and master.ldf
+   1. Stop the MSSQL Server Service
 
 				sudo systemctl stop mssql-server
 				sudo mv /var/opt/mssql/data/master.mdf /mssql/data/master.mdf
 				sudo mv /var/opt/mssql/data/mastlog.ldf /mssql/data/mastlog.ldf
 
-		2. Start the MSSQL Service
+   2. Start the MSSQL Service
 
 				sudo systemctl start mssql-server
 
-	4. Cluster Configuration Setup
-
+   4. Cluster Configuration Setup
 		Adding a exec resource
 
 		1. On Cluster Builder (Config Mode), in the tree view, under Groups, right-click failover and then click Add Resource.
@@ -334,7 +304,7 @@ Installing SQL Server on Primary Server and Secondary Server
 
 		`10.0.7.118` is IP address of iSCSI target server in the above scripts.
 -->
-9. Final Deployment in a LAN Environment
+## Final Deployment in a LAN Environment
 
 	This chapter describes the steps to verify a LAN infrastructure and to deploy the cluster configuration on the Primary and the Secondary servers
 
@@ -348,11 +318,9 @@ Installing SQL Server on Primary Server and Secondary Server
 	4. Start the cluster and try accessing the application from the Primary server. Then move the cluster to the Secondary server. Check the availability of the application on the Secondary server after failover.
 	5. Deployment is completed.
 
-10. Common Maintenance Tasks
-
-	This chapter describes how to perform common EXPRESSCLUSTER maintenance tasks using the EXPRESSCLUSTER Manager.
-
-	1. Start Cluster Manager
+## Common Maintenance Tasks
+This chapter describes how to perform common EXPRESSCLUSTER maintenance tasks using the EXPRESSCLUSTER Manager.
+1. Start Cluster Manager
 
 		There are two methods to start/access Cluster Manager through a supported Java enabled web browser. The first method is through the IP address of the physical server running the cluster management server application. The second method is through the floating IP address for a cluster management server within a cluster.
 
@@ -422,7 +390,7 @@ Installing SQL Server on Primary Server and Secondary Server
 			2. Start Cluster Manager.
 			3. In the Cluster Manager window, right click the name of the server which was isolated and select Recover. The server which was isolated will return to the cluster.
 
-11. Appendix A: EXPRESSCLUSTER X Server Un-installation
+## Appendix A: EXPRESSCLUSTER X Server Un-installation
 
 	Follow the steps below to uninstall EXPRESSCLUSTER from each of the server systems.
 	
@@ -451,38 +419,34 @@ Installing SQL Server on Primary Server and Secondary Server
 
 	If a shared disk is used, unplug all disk cables connected to the server after un-installation is completed.
 
-12. Appendix B: Example System Planning Worksheet
+### Appendix B: Example System Planning Worksheet
+- Machine 1 Primary Server
+- Machine 2 Standby Server
+- Machine 3 Client Machine
 
-	- Machine 1 Primary Server
-	- Machine 2 Standby Server
-	- Machine 3 Client Machine
+**Table 1: System Network Interfaces**
 
-	Table 1: System Network Interfaces
+| Machine | Host name | Network Connection | IP Address | Subnet Mask | Default Gateway | DNS Server |
+|--- |--- |--- |--- |--- |--- |--- |
+| 1  | Primary | Public<br>Interconnect | 10.1.1.1<br>192.168.1.1 | 255.255.255.0<br>255.255.255.0 | 10.1.1.3<br>__________ | 10.1.1.3<br>__________ |
+| 2  | Standby | Public<br>Interconnect | 10.1.1.2<br>192.168.1.2 | 255.255.255.0<br>255.255.255.0 | 10.1.1.3<br>__________ | 10.1.1.3<br>__________ |
 
-	| Machine | Host name | Network Connection | IP Address | Subnet Mask | Default Gateway | DNS Server |
-	|--- |--- |--- |--- |--- |--- |--- |
-	| 1  | Primary | Public<br>Interconnect | 10.1.1.1<br>192.168.1.1 | 255.255.255.0<br>255.255.255.0 | 10.1.1.3<br>__________ | 10.1.1.3<br>__________ |
-	| 2  | Standby | Public<br>Interconnect | 10.1.1.2<br>192.168.1.2 | 255.255.255.0<br>255.255.255.0 | 10.1.1.3<br>__________ | 10.1.1.3<br>__________ |
+**Table 2: System OS and Disks**
 
+| Machine | OS | Disk 0 (OS Disk) | Disk 1 (Data Disk) |
+|--- |--- |--- |--- |
+| 1  | Linux | Boot Partition: /dev/sda1<br>Size: 75GB | * Cluster Partition: /dev/sdb1<br>Size: 24MB<br>Data Partition: /dev/sdc1<br>Size: 50GB |
+| 2  | Linux | Boot Partition: /dev/sda1<br>Size: 75GB | Same as Machine 1 |
+| 3  | Win XP SP1 or later | C: 20 GB ||
 
-	Table 2: System OS and Disks
+\* Must be a raw partition and larger than 17MB.
 
-	| Machine | OS | Disk 0 (OS Disk) | Disk 1 (Data Disk) |
-	|--- |--- |--- |--- |
-	| 1  | Linux | Boot Partition: /dev/sda1<br>Size: 75GB | * Cluster Partition: /dev/sdb1<br>Size: 24MB<br>Data Partition: /dev/sdc1<br>Size: 50GB |
-	| 2  | Linux | Boot Partition: /dev/sda1<br>Size: 75GB | Same as Machine 1 |
-	| 3  | Win XP SP1 or later | C: 20 GB ||
+Floating IP (FIP) address:
+Web Management Console FIP:      (1) 10.0.7.125
 
-	\* Must be a raw partition and larger than 17MB.
-
-	Floating IP (FIP) address:
-
-	Web Management Console FIP:      (1) 10.0.7.125
-
-	Table 3: System Logins and Passwords
-
-	|       | Login | Password |
-	|---    | ---   |---       |
-	| Machine 1 Administrator | root | admin1234 |
-	| Machine 2 Administrator | root | admin1234 |
-	| MSSQL DB Administrator  | root | admin1234 |
+**Table 3: System Logins and Passwords**
+|       | Login | Password |
+|---    | ---   |---       |
+| Machine 1 Administrator | root | admin1234 |
+| Machine 2 Administrator | root | admin1234 |
+| MSSQL DB Administrator  | root | admin1234 |
