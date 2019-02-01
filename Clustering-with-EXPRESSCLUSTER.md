@@ -114,11 +114,14 @@ PS > Set-ExecutionPolicy RemoteSigned
 #
 $ErrorControlMailboxDatabase = 90
 
-.\ControlMailboxDatabase.ps1
-$bRet = $?
-if ($bRet -eq $False)
+ControlMailboxDatabase.ps1
+if ($LASTEXITCODE)
 {
         exit $ErrorControlMailboxDatabase
+}
+else
+{
+        exit 0
 }
 ```
 
